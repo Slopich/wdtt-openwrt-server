@@ -124,4 +124,4 @@ nslookup youtube.com 77.88.8.8   # сравнение
 
 ## Лицензия
 
-GPL v3 — как у оригинального проекта. Исходники получены из [SpaceNeuroX/proxy-turn-vk-android](https://github.com/SpaceNeuroX/proxy-turn-vk-android) (GPL-3.0) и основаны на архивном [amurcanov/proxy-turn-vk-android](https://github.com/amurcanov/proxy-turn-vk-android) (GPL-3.0).
+GPL v3 — как у оригинального проекта. Исходники получены из [SpaceNeuroX/proxy-turn-vk-android](https://github.com/SpaceNeuroX/proxy-turn-vk-android) (GPL-3.0) и основаны на архивном [amurcanov/proxy-turn-vk-android](https://github.com/amurcanov/proxy-turn-vk-android) (GPL-3.0). При публичном распространении модифицированных исходников обязательны: сохранение лицензии и копирайтов, указание факта изменений, предоставление исходников (этот репозиторий и есть).
