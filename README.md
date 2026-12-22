@@ -13,7 +13,7 @@
 | `app/` | Android-приложение qWDTT (Kotlin) |
 | `docs/` | Документация (в т.ч. VK Teams TURN) |
 | `scripts/` | Скрипты сборки |
-| `openwrt/install_wdtt_openwrt.sh` | Установщик для OpenWrt (busybox-совместимый ash) |
+| `openwrt/install_wdtt_openwrt.sh` | Установщик для OpenWrt (busybox-совместимый ash): скачивание бинарника с проверкой SHA256, конфиг, firewall, procd-служба |
 
 Отличия сервера от оригинального релиза v1.5.1 (см. `server/`):
 
