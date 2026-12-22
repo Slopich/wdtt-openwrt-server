@@ -317,7 +317,7 @@ EOF
 
     # runtime nft-таблицы, которые сервер создаёт сам при старте
     # (NAT/forward/mss-clamp) — их не видно в uci, чистим вручную
-    for pair in "ip wdtt" "inet wdtt" "inet wdttraw" "inet wdttraw_mangle"; do
+    for pair in "ip wdtt" "ip wdttraw" "inet wdtt" "inet wdttraw" "inet wdttraw_mangle"; do
         set -- $pair
         nft flush table $1 $2 2>/dev/null || true
         nft delete table $1 $2 2>/dev/null || true
