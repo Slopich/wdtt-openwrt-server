@@ -8,12 +8,11 @@
 
 | Путь | Описание |
 |---|---|
-| `server/` | Go-сервер qWDTT (DTLS + WireGuard + raw-режим, NAT, admin API) |
-| `go_client/` | Go-клиент (используется приложением и зондом) |
-| `app/` | Android-приложение qWDTT (Kotlin) |
-| `docs/` | Документация (в т.ч. VK Teams TURN) |
-| `scripts/` | Скрипты сборки |
-| `openwrt/install_wdtt_openwrt.sh` | Установщик для OpenWrt (busybox-совместимый ash): скачивание бинарника с проверкой SHA256, конфиг, firewall, procd-служба |
+| `server/` | Исходники сервера (Go): DTLS + WireGuard + raw-режим, NAT, admin API |
+| `openwrt/install.sh` | Установщик для OpenWrt (busybox ash) |
+| `go.mod`, `go.sum` | Зависимости сервера |
+
+Бинарники в репозиторий не входят — публикуйте их как GitHub Release (`wdtt-server-aarch64`) или собирайте сами.
 
 Отличия сервера от оригинального релиза v1.5.1 (см. `server/`):
 
@@ -37,18 +36,23 @@ CGO_ENABLED=0 GOTOOLCHAIN=auto GOOS=linux GOARCH=amd64 go build -trimpath -ldfla
 
 ## Установка на OpenWrt
 
-### Вариант 1 — установщик (рекомендуется)
+### Вариант 1 — одной командой (рекомендуется)
 
-Разместите `wdtt-server-arm64` на своём HTTP(S)-ресурсе (можно с basic-auth) и на роутере:
+На роутере (нужен curl или wget; бинарник должен лежать в GitHub Releases репозитория как `wdtt-server-aarch64`):
 
 ```sh
-wget --no-check-certificate --user="ЛОГИН" --password="ПАРОЛЬ" -O /tmp/install.sh https://ваш-ресурс/install_wdtt_openwrt.sh
-sh /tmp/install.sh ПАРОЛЬ_ТУННЕЛЯ --http-user ЛОГИН --http-pass ПАРОЛЬ
+wget -qO- https://raw.githubusercontent.com/Slopich/wdtt-openwrt-server/main/openwrt/install.sh | sh -s -- ВАШ_ПАРОЛЬ
 ```
 
-Установщик сам: скачает бинарник с проверкой SHA256, создаст `/etc/wdtt/wdtt.env`, зоны и правила firewall (fw4/nftables), MSS-clamp, procd-службу `/etc/init.d/wdtt` с autostart.
+или с curl:
 
-Опции установщика: `--dtls-port`, `--wg-port`, `--direct-port`, `--raw-port`, `--dns`, `--binary ПУТЬ` (локальный файл), `--sha256 ХЭШ`, `--nat-iface ИМЯ`, `--yes`, `status`, `uninstall`.
+```sh
+curl -fsSL https://raw.githubusercontent.com/Slopich/wdtt-openwrt-server/main/openwrt/install.sh | sh -s -- ВАШ_ПАРОЛЬ
+```
+
+Установщик сам: скачает бинарник из Releases, создаст `/etc/wdtt/wdtt.env`, зоны и правила firewall (fw4/nftables), MSS-clamp, procd-службу `/etc/init.d/wdtt` с autostart.
+
+Опции: `--dns`, `--dtls-port`, `--wg-port`, `--direct-port`, `--raw-port`, `--nat-iface ИМЯ`, `--binary /путь` (локальный бинарник без скачивания), `--yes`. Действия: `sh install.sh status`, `sh install.sh uninstall`.
 
 ### Вариант 2 — вручную
 
@@ -116,4 +120,4 @@ nslookup youtube.com 77.88.8.8   # сравнение
 
 ## Лицензия
 
-GPL v3 — как у оригинального проекта. Соблюдение лицензий апстрима (SpaceNeuroX/proxy-turn-vk-android, amurcanov/proxy-turn-vk-android) обязательно при публичном распространении.
+GPL v3 — как у оригинального проекта. Исходники получены из [SpaceNeuroX/proxy-turn-vk-android](https://github.com/SpaceNeuroX/proxy-turn-vk-android) (GPL-3.0) и основаны на архивном [amurcanov/proxy-turn-vk-android](https://github.com/amurcanov/proxy-turn-vk-android) (GPL-3.0). При публичном распространении модифицированных исходников обязательны: сохранение лицензии и копирайтов, указание факта изменений, предоставление исходников (этот репозиторий и есть).
