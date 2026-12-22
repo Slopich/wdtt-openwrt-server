@@ -317,9 +317,10 @@ EOF
 
     # runtime nft-таблицы, которые сервер создаёт сам при старте
     # (NAT/forward/mss-clamp) — их не видно в uci, чистим вручную
-    for t in ip wdtt inet wdtt inet wdttraw inet wdttraw_mangle; do
-        nft flush table $t 2>/dev/null || true
-        nft delete table $t 2>/dev/null || true
+    for pair in "ip wdtt" "inet wdtt" "inet wdttraw" "inet wdttraw_mangle"; do
+        set -- $pair
+        nft flush table $1 $2 2>/dev/null || true
+        nft delete table $1 $2 2>/dev/null || true
     done
     # Allow-WDTT rule from old manual setups (not created by this installer)
     for s in $(uci -q show firewall 2>/dev/null | grep "=rule$" | cut -d= -f1 | cut -d. -f2-); do
