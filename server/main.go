@@ -51,7 +51,7 @@ func main() {
 
 	log.SetFlags(log.Ldate | log.Ltime | log.Lmicroseconds)
 	log.Println("══════════════════════════════════════════")
-	log.Println("   WDTT Server v2 (Multi-User)")
+	log.Println("   WDTT Server v1.0.0 (Multi-User)")
 	log.Println("══════════════════════════════════════════")
 
 	ctx, cancel := context.WithCancel(context.Background())
