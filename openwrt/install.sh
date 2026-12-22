@@ -314,7 +314,22 @@ delete firewall.wdtt_in_udp
 EOF
     uci commit firewall 2>/dev/null || true
     /etc/init.d/firewall restart >/dev/null 2>&1 || true
-    say "[ok] Uninstalled. Server data in $CONF_DIR can be removed manually: rm -rf $CONF_DIR"
+
+    # runtime nft-таблицы, которые сервер создаёт сам при старте
+    # (NAT/forward/mss-clamp) — их не видно в uci, чистим вручную
+    for t in ip wdtt inet wdtt inet wdttraw inet wdttraw_mangle; do
+        nft flush table $t 2>/dev/null || true
+        nft delete table $t 2>/dev/null || true
+    done
+    # Allow-WDTT rule from old manual setups (not created by this installer)
+    for s in $(uci -q show firewall 2>/dev/null | grep "=rule$" | cut -d= -f1 | cut -d. -f2-); do
+        [ "$(uci -q get "firewall.$s.name")" = "wdtt" ] && uci -q delete "firewall.$s"
+    done
+    uci commit firewall 2>/dev/null || true
+    /etc/init.d/firewall restart >/dev/null 2>&1 || true
+
+    rm -rf "$CONF_DIR"
+    say "[ok] Uninstalled completely (files, firewall, nft, data)."
 }
 
 status_wdtt() {
