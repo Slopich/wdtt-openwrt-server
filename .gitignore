@@ -1,0 +1,16 @@
+# бинарники
+wdtt-server
+wdtt-server-*
+qwdtt-client
+*.apk
+*.aar
+*.so
+
+# Android
+app/build/
+build/
+.gradle/
+local.properties
+
+# Go
+vendor/
